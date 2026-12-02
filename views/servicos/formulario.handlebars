@@ -9,7 +9,7 @@
             <select name="categoriaId" required>
                 <option value="">Selecione</option>
                 {{#each categorias}}
-                    <option value="{{id}}">{{nome}}</option>
+                    <option value="{{id}}" {{#if (eq id ../servico.categoriaId)}}selected{{/if}}>{{nome}}</option>
                 {{/each}}
             </select>
         </label>

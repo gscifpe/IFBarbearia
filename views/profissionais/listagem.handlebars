@@ -11,7 +11,9 @@
                     <td>{{nome}}</td>
                     <td>{{especialidade}}</td>
                     <td>{{telefone}}</td>
-                    <td><a href="/profissionais/{{id}}">Detalhes</a> | <a href="/profissionais/{{id}}/editar">Editar</a></td>
+                    <td><a href="/profissionais/{{id}}">Detalhes</a> | <a href="/profissionais/{{id}}/editar">Editar</a>
+                        <form action="/profissionais/{{id}}/excluir" method="post"><button type="submit">Excluir</button></form>
+                    </td>
                 </tr>
             {{/each}}
         </tbody>

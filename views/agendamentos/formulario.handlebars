@@ -1,12 +1,12 @@
 <h2>{{#if agendamento}}Editar agendamento{{else}}Cadastrar agendamento{{/if}}</h2>
 <form action="{{formAction}}" method="post">
-    <p><label>Data e hora: <input type="datetime-local" name="dataHora" value="{{agendamento.dataHora}}" required></label></p>
+    <p><label>Data e hora: <input type="datetime-local" name="dataHora" value="{{dateTimeLocal agendamento.dataHora}}" required></label></p>
     <p>
         <label>Cliente:
             <select name="clienteId" required>
                 <option value="">Selecione</option>
                 {{#each clientes}}
-                    <option value="{{id}}">{{nome}}</option>
+                    <option value="{{id}}" {{#if (eq id ../agendamento.clienteId)}}selected{{/if}}>{{nome}}</option>
                 {{/each}}
             </select>
         </label>
@@ -16,7 +16,7 @@
             <select name="profissionalId" required>
                 <option value="">Selecione</option>
                 {{#each profissionais}}
-                    <option value="{{id}}">{{nome}}</option>
+                    <option value="{{id}}" {{#if (eq id ../agendamento.profissionalId)}}selected{{/if}}>{{nome}}</option>
                 {{/each}}
             </select>
         </label>
@@ -26,7 +26,7 @@
             <select name="servicoId" required>
                 <option value="">Selecione</option>
                 {{#each servicos}}
-                    <option value="{{id}}">{{nome}} - {{preco}}</option>
+                    <option value="{{id}}" {{#if (eq id ../agendamento.servicoId)}}selected{{/if}}>{{nome}} - {{preco}}</option>
                 {{/each}}
             </select>
         </label>
@@ -34,11 +34,11 @@
     <p>
         <label>Status:
             <select name="status">
-                <option value="agendado">Agendado</option>
-                <option value="confirmado">Confirmado</option>
-                <option value="concluido">Concluído</option>
-                <option value="cancelado">Cancelado</option>
-                <option value="faltou">Faltou</option>
+                <option value="agendado" {{#if (eq agendamento.status "agendado")}}selected{{/if}}>Agendado</option>
+                <option value="confirmado" {{#if (eq agendamento.status "confirmado")}}selected{{/if}}>Confirmado</option>
+                <option value="concluido" {{#if (eq agendamento.status "concluido")}}selected{{/if}}>Concluído</option>
+                <option value="cancelado" {{#if (eq agendamento.status "cancelado")}}selected{{/if}}>Cancelado</option>
+                <option value="faltou" {{#if (eq agendamento.status "faltou")}}selected{{/if}}>Faltou</option>
             </select>
         </label>
     </p>

@@ -3,7 +3,7 @@
 {{#if pagamentos.length}}
     <table>
         <thead>
-            <tr><th>Agendamento</th><th>Valor</th><th>Método</th><th>Status</th><th>Data do pagamento</th></tr>
+            <tr><th>Agendamento</th><th>Valor</th><th>Método</th><th>Status</th><th>Data do pagamento</th><th>Ações</th></tr>
         </thead>
         <tbody>
             {{#each pagamentos}}
@@ -13,6 +13,9 @@
                     <td>{{metodo}}</td>
                     <td>{{status}}</td>
                     <td>{{dataPagamento}}</td>
+                    <td><a href="/pagamentos/{{id}}/editar">Editar</a>
+                        <form action="/pagamentos/{{id}}/excluir" method="post"><button type="submit">Excluir</button></form>
+                    </td>
                 </tr>
             {{/each}}
         </tbody>

@@ -3,7 +3,7 @@
 {{#if servicos.length}}
     <table>
         <thead>
-            <tr><th>Nome</th><th>Categoria</th><th>Duração (minutos)</th><th>Preço</th></tr>
+            <tr><th>Nome</th><th>Categoria</th><th>Duração (minutos)</th><th>Preço</th><th>Ações</th></tr>
         </thead>
         <tbody>
             {{#each servicos}}
@@ -12,6 +12,9 @@
                     <td>{{Categoria.nome}}</td>
                     <td>{{duracaoMinutos}}</td>
                     <td>{{preco}}</td>
+                    <td><a href="/servicos/{{id}}/editar">Editar</a>
+                        <form action="/servicos/{{id}}/excluir" method="post"><button type="submit">Excluir</button></form>
+                    </td>
                 </tr>
             {{/each}}
         </tbody>

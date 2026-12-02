@@ -1,5 +1,7 @@
-module.exports = (sequelize, DataTypes) =>
-    sequelize.define('Avaliacao', {
+const { DataTypes } = require('sequelize')
+const sequelize = require('../database')
+
+module.exports = sequelize.define('Avaliacao', {
         id: {
             type: DataTypes.INTEGER,
             primaryKey: true,

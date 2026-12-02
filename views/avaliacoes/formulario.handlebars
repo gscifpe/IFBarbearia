@@ -5,7 +5,7 @@
             <select name="agendamentoId" required>
                 <option value="">Selecione</option>
                 {{#each agendamentos}}
-                    <option value="{{id}}">#{{id}} - {{dataHora}}</option>
+                    <option value="{{id}}" {{#if (eq id ../avaliacao.agendamentoId)}}selected{{/if}}>#{{id}} - {{dataHora}}</option>
                 {{/each}}
             </select>
         </label>

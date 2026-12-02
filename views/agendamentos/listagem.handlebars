@@ -3,7 +3,7 @@
 {{#if agendamentos.length}}
     <table>
         <thead>
-            <tr><th>Data e hora</th><th>Cliente</th><th>Profissional</th><th>Serviço</th><th>Status</th></tr>
+            <tr><th>Data e hora</th><th>Cliente</th><th>Profissional</th><th>Serviço</th><th>Status</th><th>Ações</th></tr>
         </thead>
         <tbody>
             {{#each agendamentos}}
@@ -13,6 +13,9 @@
                     <td>{{Profissional.nome}}</td>
                     <td>{{Servico.nome}}</td>
                     <td>{{status}}</td>
+                    <td><a href="/agendamentos/{{id}}/editar">Editar</a>
+                        <form action="/agendamentos/{{id}}/excluir" method="post"><button type="submit">Excluir</button></form>
+                    </td>
                 </tr>
             {{/each}}
         </tbody>

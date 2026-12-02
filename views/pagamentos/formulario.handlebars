@@ -5,7 +5,7 @@
             <select name="agendamentoId" required>
                 <option value="">Selecione</option>
                 {{#each agendamentos}}
-                    <option value="{{id}}">#{{id}} - {{dataHora}}</option>
+                    <option value="{{id}}" {{#if (eq id ../pagamento.agendamentoId)}}selected{{/if}}>#{{id}} - {{dataHora}}</option>
                 {{/each}}
             </select>
         </label>
@@ -14,24 +14,24 @@
     <p>
         <label>Método:
             <select name="metodo" required>
-                <option value="dinheiro">Dinheiro</option>
-                <option value="pix">Pix</option>
-                <option value="cartao_credito">Cartão de crédito</option>
-                <option value="cartao_debito">Cartão de débito</option>
+                <option value="dinheiro" {{#if (eq pagamento.metodo "dinheiro")}}selected{{/if}}>Dinheiro</option>
+                <option value="pix" {{#if (eq pagamento.metodo "pix")}}selected{{/if}}>Pix</option>
+                <option value="cartao_credito" {{#if (eq pagamento.metodo "cartao_credito")}}selected{{/if}}>Cartão de crédito</option>
+                <option value="cartao_debito" {{#if (eq pagamento.metodo "cartao_debito")}}selected{{/if}}>Cartão de débito</option>
             </select>
         </label>
     </p>
     <p>
         <label>Status:
             <select name="status">
-                <option value="pendente">Pendente</option>
-                <option value="pago">Pago</option>
-                <option value="cancelado">Cancelado</option>
-                <option value="estornado">Estornado</option>
+                <option value="pendente" {{#if (eq pagamento.status "pendente")}}selected{{/if}}>Pendente</option>
+                <option value="pago" {{#if (eq pagamento.status "pago")}}selected{{/if}}>Pago</option>
+                <option value="cancelado" {{#if (eq pagamento.status "cancelado")}}selected{{/if}}>Cancelado</option>
+                <option value="estornado" {{#if (eq pagamento.status "estornado")}}selected{{/if}}>Estornado</option>
             </select>
         </label>
     </p>
-    <p><label>Data do pagamento: <input type="datetime-local" name="dataPagamento" value="{{pagamento.dataPagamento}}"></label></p>
+    <p><label>Data do pagamento: <input type="datetime-local" name="dataPagamento" value="{{dateTimeLocal pagamento.dataPagamento}}"></label></p>
     <p><label>Referência: <input type="text" name="referencia" value="{{pagamento.referencia}}"></label></p>
     <p><button type="submit">Salvar</button> <a href="/pagamentos">Cancelar</a></p>
 </form>
