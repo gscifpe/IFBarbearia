@@ -1,7 +1,8 @@
 <h2>{{#if agendamento}}Editar agendamento{{else}}Cadastrar agendamento{{/if}}</h2>
-<form action="{{formAction}}" method="post">
-    <p><label>Data e hora: <input type="datetime-local" name="dataHora" value="{{dateTimeLocal agendamento.dataHora}}" required></label></p>
-    <p>
+<p class="page-intro">Escolha o horário, o cliente, o profissional e o serviço.</p>
+<form class="pure-form pure-form-stacked form-panel" action="{{formAction}}" method="post">
+    <p class="form-field"><label>Data e hora: <input type="datetime-local" name="dataHora" value="{{dateTimeLocal agendamento.dataHora}}" required></label></p>
+    <p class="form-field">
         <label>Cliente:
             <select name="clienteId" required>
                 <option value="">Selecione</option>
@@ -11,7 +12,7 @@
             </select>
         </label>
     </p>
-    <p>
+    <p class="form-field">
         <label>Profissional:
             <select name="profissionalId" required>
                 <option value="">Selecione</option>
@@ -21,7 +22,7 @@
             </select>
         </label>
     </p>
-    <p>
+    <p class="form-field">
         <label>Serviço:
             <select name="servicoId" required>
                 <option value="">Selecione</option>
@@ -31,7 +32,7 @@
             </select>
         </label>
     </p>
-    <p>
+    <p class="form-field">
         <label>Status:
             <select name="status">
                 <option value="agendado" {{#if (eq agendamento.status "agendado")}}selected{{/if}}>Agendado</option>
@@ -42,6 +43,6 @@
             </select>
         </label>
     </p>
-    <p><label>Observações: <textarea name="observacoes">{{agendamento.observacoes}}</textarea></label></p>
-    <p><button type="submit">Salvar</button> <a href="/agendamentos">Cancelar</a></p>
+    <p class="form-field"><label>Observações: <textarea name="observacoes">{{agendamento.observacoes}}</textarea></label></p>
+    <p class="form-actions"><button class="pure-button pure-button-primary" type="submit">Salvar</button> <a href="/agendamentos">Cancelar</a></p>
 </form>

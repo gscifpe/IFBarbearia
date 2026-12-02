@@ -1,19 +1,22 @@
 <h2>Avaliações</h2>
-<p><a href="/avaliacoes/novo">Cadastrar avaliação</a></p>
+<p class="page-intro">Acompanhe as avaliações deixadas pelos clientes.</p>
+<p class="page-actions"><a class="pure-button pure-button-primary" href="/avaliacoes/novo">Cadastrar avaliação</a></p>
 {{#if avaliacoes.length}}
-    <table>
-        <thead><tr><th>Agendamento</th><th>Nota</th><th>Comentário</th><th>Ações</th></tr></thead>
-        <tbody>
-            {{#each avaliacoes}}
-                <tr>
-                    <td>{{agendamentoId}}</td><td>{{nota}}</td><td>{{comentario}}</td>
-                    <td><a href="/avaliacoes/{{id}}/editar">Editar</a>
-                        <form action="/avaliacoes/{{id}}/excluir" method="post"><button type="submit">Excluir</button></form>
-                    </td>
-                </tr>
-            {{/each}}
-        </tbody>
-    </table>
+    <div class="table-wrap">
+        <table class="pure-table pure-table-horizontal">
+            <thead><tr><th>Agendamento</th><th>Nota</th><th>Comentário</th><th>Ações</th></tr></thead>
+            <tbody>
+                {{#each avaliacoes}}
+                    <tr>
+                        <td>{{agendamentoId}}</td><td>{{nota}}</td><td>{{comentario}}</td>
+                        <td><a href="/avaliacoes/{{id}}/editar">Editar</a>
+                            <form action="/avaliacoes/{{id}}/excluir" method="post"><button type="submit">Excluir</button></form>
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
 {{else}}
-    <p>Nenhuma avaliação cadastrada.</p>
+    <p class="empty-state">Nenhuma avaliação cadastrada ainda.</p>
 {{/if}}

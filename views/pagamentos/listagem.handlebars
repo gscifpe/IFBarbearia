@@ -1,25 +1,28 @@
 <h2>Pagamentos</h2>
-<p><a href="/pagamentos/novo">Cadastrar pagamento</a></p>
+<p class="page-intro">Consulte e atualize os pagamentos dos atendimentos.</p>
+<p class="page-actions"><a class="pure-button pure-button-primary" href="/pagamentos/novo">Cadastrar pagamento</a></p>
 {{#if pagamentos.length}}
-    <table>
-        <thead>
-            <tr><th>Agendamento</th><th>Valor</th><th>Método</th><th>Status</th><th>Data do pagamento</th><th>Ações</th></tr>
-        </thead>
-        <tbody>
-            {{#each pagamentos}}
-                <tr>
-                    <td>{{agendamentoId}}</td>
-                    <td>{{valor}}</td>
-                    <td>{{metodo}}</td>
-                    <td>{{status}}</td>
-                    <td>{{dataPagamento}}</td>
-                    <td><a href="/pagamentos/{{id}}/editar">Editar</a>
-                        <form action="/pagamentos/{{id}}/excluir" method="post"><button type="submit">Excluir</button></form>
-                    </td>
-                </tr>
-            {{/each}}
-        </tbody>
-    </table>
+    <div class="table-wrap">
+        <table class="pure-table pure-table-horizontal">
+            <thead>
+                <tr><th>Agendamento</th><th>Valor</th><th>Método</th><th>Status</th><th>Data do pagamento</th><th>Ações</th></tr>
+            </thead>
+            <tbody>
+                {{#each pagamentos}}
+                    <tr>
+                        <td>{{agendamentoId}}</td>
+                        <td>{{valor}}</td>
+                        <td>{{metodo}}</td>
+                        <td>{{status}}</td>
+                        <td>{{dataPagamento}}</td>
+                        <td><a href="/pagamentos/{{id}}/editar">Editar</a>
+                            <form action="/pagamentos/{{id}}/excluir" method="post"><button type="submit">Excluir</button></form>
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
 {{else}}
-    <p>Nenhum pagamento cadastrado.</p>
+    <p class="empty-state">Nenhum pagamento cadastrado ainda.</p>
 {{/if}}

@@ -1,24 +1,27 @@
 <h2>Serviços</h2>
-<p><a href="/servicos/novo">Cadastrar serviço</a></p>
+<p class="page-intro">Organize os serviços disponíveis, suas categorias e preços.</p>
+<p class="page-actions"><a class="pure-button pure-button-primary" href="/servicos/novo">Cadastrar serviço</a></p>
 {{#if servicos.length}}
-    <table>
-        <thead>
-            <tr><th>Nome</th><th>Categoria</th><th>Duração (minutos)</th><th>Preço</th><th>Ações</th></tr>
-        </thead>
-        <tbody>
-            {{#each servicos}}
-                <tr>
-                    <td>{{nome}}</td>
-                    <td>{{Categoria.nome}}</td>
-                    <td>{{duracaoMinutos}}</td>
-                    <td>{{preco}}</td>
-                    <td><a href="/servicos/{{id}}/editar">Editar</a>
-                        <form action="/servicos/{{id}}/excluir" method="post"><button type="submit">Excluir</button></form>
-                    </td>
-                </tr>
-            {{/each}}
-        </tbody>
-    </table>
+    <div class="table-wrap">
+        <table class="pure-table pure-table-horizontal">
+            <thead>
+                <tr><th>Nome</th><th>Categoria</th><th>Duração (minutos)</th><th>Preço</th><th>Ações</th></tr>
+            </thead>
+            <tbody>
+                {{#each servicos}}
+                    <tr>
+                        <td>{{nome}}</td>
+                        <td>{{Categoria.nome}}</td>
+                        <td>{{duracaoMinutos}}</td>
+                        <td>{{preco}}</td>
+                        <td><a href="/servicos/{{id}}/editar">Editar</a>
+                            <form action="/servicos/{{id}}/excluir" method="post"><button type="submit">Excluir</button></form>
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
 {{else}}
-    <p>Nenhum serviço cadastrado.</p>
+    <p class="empty-state">Nenhum serviço cadastrado ainda.</p>
 {{/if}}

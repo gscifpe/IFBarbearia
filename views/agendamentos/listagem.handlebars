@@ -1,25 +1,28 @@
 <h2>Agendamentos</h2>
-<p><a href="/agendamentos/novo">Cadastrar agendamento</a> | <a href="/agendamentos/agenda">Agenda do dia</a></p>
+<p class="page-intro">Acompanhe os horários e organize os atendimentos.</p>
+<p class="page-actions"><a class="pure-button pure-button-primary" href="/agendamentos/novo">Cadastrar agendamento</a> <a class="pure-button" href="/agendamentos/agenda">Agenda do dia</a></p>
 {{#if agendamentos.length}}
-    <table>
-        <thead>
-            <tr><th>Data e hora</th><th>Cliente</th><th>Profissional</th><th>Serviço</th><th>Status</th><th>Ações</th></tr>
-        </thead>
-        <tbody>
-            {{#each agendamentos}}
-                <tr>
-                    <td>{{dataHora}}</td>
-                    <td>{{Cliente.nome}}</td>
-                    <td>{{Profissional.nome}}</td>
-                    <td>{{Servico.nome}}</td>
-                    <td>{{status}}</td>
-                    <td><a href="/agendamentos/{{id}}/editar">Editar</a>
-                        <form action="/agendamentos/{{id}}/excluir" method="post"><button type="submit">Excluir</button></form>
-                    </td>
-                </tr>
-            {{/each}}
-        </tbody>
-    </table>
+    <div class="table-wrap">
+        <table class="pure-table pure-table-horizontal">
+            <thead>
+                <tr><th>Data e hora</th><th>Cliente</th><th>Profissional</th><th>Serviço</th><th>Status</th><th>Ações</th></tr>
+            </thead>
+            <tbody>
+                {{#each agendamentos}}
+                    <tr>
+                        <td>{{dataHora}}</td>
+                        <td>{{Cliente.nome}}</td>
+                        <td>{{Profissional.nome}}</td>
+                        <td>{{Servico.nome}}</td>
+                        <td>{{status}}</td>
+                        <td><a href="/agendamentos/{{id}}/editar">Editar</a>
+                            <form action="/agendamentos/{{id}}/excluir" method="post"><button type="submit">Excluir</button></form>
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
 {{else}}
-    <p>Nenhum agendamento cadastrado.</p>
+    <p class="empty-state">Nenhum agendamento cadastrado ainda.</p>
 {{/if}}

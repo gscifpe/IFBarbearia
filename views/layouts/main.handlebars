@@ -4,22 +4,288 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{title}} - Barbearia</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/grids-responsive-min.css">
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #24352e;
+            --muted: #738078;
+            --paper: #f5f5f0;
+            --surface: #fff;
+            --green: #315d49;
+            --green-dark: #234535;
+            --line: #e4e9e3;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.6;
+        }
+
+        .site-header {
+            background: var(--green-dark);
+            color: #fff;
+            box-shadow: 0 3px 14px rgb(22 39 29 / 12%);
+        }
+
+        .header-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 18px 24px 12px;
+        }
+
+        .brand {
+            margin: 0 0 12px;
+            color: #fff;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.65rem;
+            font-weight: 500;
+            letter-spacing: .02em;
+        }
+
+        .brand-mark { color: #d3b77b; }
+
+        .site-nav {
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .site-nav .pure-menu-list { display: inline-flex; }
+
+        .site-nav .pure-menu-link {
+            padding: 9px 12px;
+            border-radius: 4px;
+            color: #e5ece6;
+            font-size: .9rem;
+        }
+
+        .site-nav .pure-menu-link:hover,
+        .site-nav .pure-menu-link:focus {
+            background: rgb(255 255 255 / 10%);
+            color: #fff;
+        }
+
+        .content-shell {
+            width: min(1180px, 100%);
+            min-height: calc(100vh - 145px);
+            margin: 0 auto;
+            padding: 42px 24px 64px;
+        }
+
+        h2 {
+            margin: 0 0 8px;
+            color: var(--ink);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.7rem, 3vw, 2.2rem);
+            font-weight: 500;
+            line-height: 1.25;
+        }
+
+        .page-intro {
+            margin: 0 0 26px;
+            color: var(--muted);
+        }
+
+        .page-actions { margin: 22px 0; }
+
+        .pure-button {
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            background: #fff;
+            color: var(--ink);
+            font-size: .92rem;
+            transition: background .15s ease, transform .15s ease;
+        }
+
+        .pure-button:hover,
+        .pure-button:focus {
+            background: #f0f3ef;
+            color: var(--ink);
+            transform: translateY(-1px);
+        }
+
+        .pure-button-primary {
+            border-color: var(--green);
+            background: var(--green);
+            color: #fff;
+        }
+
+        .pure-button-primary:hover,
+        .pure-button-primary:focus {
+            border-color: var(--green-dark);
+            background: var(--green-dark);
+            color: #fff;
+        }
+
+        a:not(.pure-button) { color: var(--green); }
+        a:not(.pure-button):hover { color: var(--green-dark); }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: var(--surface);
+            box-shadow: 0 5px 18px rgb(36 53 46 / 4%);
+        }
+
+        .pure-table {
+            width: 100%;
+            border: 0;
+            color: var(--ink);
+            font-size: .94rem;
+        }
+
+        .pure-table thead { background: #f3f6f2; }
+
+        .pure-table th {
+            color: #516158;
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: .055em;
+            text-transform: uppercase;
+        }
+
+        .pure-table td,
+        .pure-table th { padding: 13px 15px; }
+
+        .pure-table form { display: inline; }
+
+        .pure-table button {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: #9a5147;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .form-panel,
+        .detail-panel {
+            max-width: 680px;
+            padding: 26px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            box-shadow: 0 5px 18px rgb(36 53 46 / 4%);
+        }
+
+        .form-field { margin: 0 0 19px; }
+        .form-panel label { color: #46564d; font-weight: 600; }
+
+        .form-panel input:not([type="checkbox"]),
+        .form-panel select,
+        .form-panel textarea {
+            width: 100%;
+            max-width: 100%;
+            margin-top: 6px;
+            border: 1px solid #d8e0d9;
+            border-radius: 5px;
+            background: #fff;
+            box-shadow: none;
+        }
+
+        .form-panel input:focus,
+        .form-panel select:focus,
+        .form-panel textarea:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 2px rgb(49 93 73 / 12%);
+        }
+
+        .form-panel textarea { min-height: 100px; }
+        .form-actions { margin: 24px 0 0; }
+        .form-actions a { margin-left: 12px; }
+
+        .detail-panel {
+            display: grid;
+            grid-template-columns: minmax(140px, .7fr) 2fr;
+            gap: 12px 20px;
+            margin: 22px 0;
+        }
+
+        .detail-panel dt { color: var(--muted); font-size: .9rem; }
+        .detail-panel dd { margin: 0; font-weight: 600; }
+
+        .empty-state {
+            padding: 24px;
+            border: 1px dashed #cbd6cc;
+            border-radius: 7px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .home-hero {
+            margin-bottom: 30px;
+            padding: 34px;
+            border-radius: 9px;
+            background: var(--green-dark);
+            color: #edf2eb;
+        }
+
+        .home-hero h2 { color: #fff; }
+        .home-hero p { margin: 10px 0 0; color: #d1ddd3; }
+        .home-grid { margin: 0 -8px; }
+        .home-card { padding: 8px; }
+
+        .home-card a {
+            display: block;
+            height: 100%;
+            padding: 19px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: var(--surface);
+            color: var(--ink) !important;
+            font-weight: 600;
+            text-decoration: none;
+            transition: border-color .15s ease, transform .15s ease;
+        }
+
+        .home-card a:hover {
+            transform: translateY(-2px);
+            border-color: #9eb4a3;
+        }
+
+        .home-card span {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: .88rem;
+            font-weight: 400;
+        }
+
+        @media (max-width: 600px) {
+            .header-inner { padding: 16px 16px 10px; }
+            .content-shell { padding: 30px 16px 48px; }
+            .form-panel { padding: 20px; }
+            .detail-panel { grid-template-columns: 1fr; gap: 3px; }
+            .detail-panel dd { margin-bottom: 12px; }
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <h1>Barbearia</h1>
-        <nav>
-            <a href="/">Início</a> |
-            <a href="/clientes">Clientes</a> |
-            <a href="/profissionais">Profissionais</a> |
-            <a href="/servicos">Serviços</a> |
-            <a href="/categorias">Categorias</a> |
-            <a href="/agendamentos">Agendamentos</a> |
-            <a href="/pagamentos">Pagamentos</a> |
-            <a href="/avaliacoes">Avaliações</a>
-        </nav>
+    <header class="site-header">
+        <div class="header-inner">
+            <h1 class="brand"><span class="brand-mark">✦</span> Barbearia</h1>
+            <nav class="pure-menu pure-menu-horizontal site-nav" aria-label="Navegação principal">
+                <ul class="pure-menu-list">
+                    <li class="pure-menu-item"><a class="pure-menu-link" href="/">Início</a></li>
+                    <li class="pure-menu-item"><a class="pure-menu-link" href="/clientes">Clientes</a></li>
+                    <li class="pure-menu-item"><a class="pure-menu-link" href="/profissionais">Profissionais</a></li>
+                    <li class="pure-menu-item"><a class="pure-menu-link" href="/servicos">Serviços</a></li>
+                    <li class="pure-menu-item"><a class="pure-menu-link" href="/categorias">Categorias</a></li>
+                    <li class="pure-menu-item"><a class="pure-menu-link" href="/agendamentos">Agendamentos</a></li>
+                    <li class="pure-menu-item"><a class="pure-menu-link" href="/pagamentos">Pagamentos</a></li>
+                    <li class="pure-menu-item"><a class="pure-menu-link" href="/avaliacoes">Avaliações</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
-    <main>
+    <main class="content-shell">
         {{{body}}}
     </main>
 </body>

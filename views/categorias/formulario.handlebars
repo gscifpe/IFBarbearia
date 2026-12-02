@@ -1,6 +1,7 @@
 <h2>{{#if categoria}}Editar categoria{{else}}Cadastrar categoria{{/if}}</h2>
-<form action="{{formAction}}" method="post">
-    <p><label>Nome: <input type="text" name="nome" value="{{categoria.nome}}" required></label></p>
-    <p><label>Descrição: <textarea name="descricao">{{categoria.descricao}}</textarea></label></p>
-    <p><button type="submit">Salvar</button> <a href="/categorias">Cancelar</a></p>
+<p class="page-intro">Cadastre uma categoria para organizar os serviços.</p>
+<form class="pure-form pure-form-stacked form-panel" action="{{formAction}}" method="post">
+    <p class="form-field"><label>Nome: <input type="text" name="nome" value="{{categoria.nome}}" required></label></p>
+    <p class="form-field"><label>Descrição: <textarea name="descricao">{{categoria.descricao}}</textarea></label></p>
+    <p class="form-actions"><button class="pure-button pure-button-primary" type="submit">Salvar</button> <a href="/categorias">Cancelar</a></p>
 </form>

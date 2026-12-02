@@ -1,9 +1,10 @@
 <h2>Detalhes do profissional</h2>
-<dl>
+<p class="page-intro">Informações de contato e atuação.</p>
+<dl class="detail-panel">
     <dt>Nome</dt><dd>{{profissional.nome}}</dd>
     <dt>E-mail</dt><dd>{{profissional.email}}</dd>
     <dt>Telefone</dt><dd>{{profissional.telefone}}</dd>
     <dt>Especialidade</dt><dd>{{profissional.especialidade}}</dd>
     <dt>Ativo</dt><dd>{{profissional.ativo}}</dd>
 </dl>
-<p><a href="/profissionais/{{profissional.id}}/editar">Editar</a> | <a href="/profissionais">Voltar à listagem</a></p>
+<p class="page-actions"><a class="pure-button pure-button-primary" href="/profissionais/{{profissional.id}}/editar">Editar</a> <a class="pure-button" href="/profissionais">Voltar à listagem</a></p>

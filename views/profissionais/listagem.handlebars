@@ -1,23 +1,26 @@
 <h2>Profissionais</h2>
-<p><a href="/profissionais/novo">Cadastrar profissional</a></p>
+<p class="page-intro">Conheça e gerencie os profissionais da equipe.</p>
+<p class="page-actions"><a class="pure-button pure-button-primary" href="/profissionais/novo">Cadastrar profissional</a></p>
 {{#if profissionais.length}}
-    <table>
-        <thead>
-            <tr><th>Nome</th><th>Especialidade</th><th>Telefone</th><th>Ações</th></tr>
-        </thead>
-        <tbody>
-            {{#each profissionais}}
-                <tr>
-                    <td>{{nome}}</td>
-                    <td>{{especialidade}}</td>
-                    <td>{{telefone}}</td>
-                    <td><a href="/profissionais/{{id}}">Detalhes</a> | <a href="/profissionais/{{id}}/editar">Editar</a>
-                        <form action="/profissionais/{{id}}/excluir" method="post"><button type="submit">Excluir</button></form>
-                    </td>
-                </tr>
-            {{/each}}
-        </tbody>
-    </table>
+    <div class="table-wrap">
+        <table class="pure-table pure-table-horizontal">
+            <thead>
+                <tr><th>Nome</th><th>Especialidade</th><th>Telefone</th><th>Ações</th></tr>
+            </thead>
+            <tbody>
+                {{#each profissionais}}
+                    <tr>
+                        <td>{{nome}}</td>
+                        <td>{{especialidade}}</td>
+                        <td>{{telefone}}</td>
+                        <td><a href="/profissionais/{{id}}">Detalhes</a> · <a href="/profissionais/{{id}}/editar">Editar</a>
+                            <form action="/profissionais/{{id}}/excluir" method="post"><button type="submit">Excluir</button></form>
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
 {{else}}
-    <p>Nenhum profissional cadastrado.</p>
+    <p class="empty-state">Nenhum profissional cadastrado ainda.</p>
 {{/if}}

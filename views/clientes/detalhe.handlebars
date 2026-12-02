@@ -1,5 +1,6 @@
 <h2>Detalhes do cliente</h2>
-<dl>
+<p class="page-intro">Informações de contato e cadastro.</p>
+<dl class="detail-panel">
     <dt>Nome</dt><dd>{{cliente.nome}}</dd>
     <dt>E-mail</dt><dd>{{cliente.email}}</dd>
     <dt>Telefone</dt><dd>{{cliente.telefone}}</dd>
@@ -7,4 +8,4 @@
     <dt>Data de nascimento</dt><dd>{{cliente.dataNascimento}}</dd>
     <dt>Ativo</dt><dd>{{cliente.ativo}}</dd>
 </dl>
-<p><a href="/clientes/{{cliente.id}}/editar">Editar</a> | <a href="/clientes">Voltar à listagem</a></p>
+<p class="page-actions"><a class="pure-button pure-button-primary" href="/clientes/{{cliente.id}}/editar">Editar</a> <a class="pure-button" href="/clientes">Voltar à listagem</a></p>

@@ -1,19 +1,22 @@
 <h2>Categorias</h2>
-<p><a href="/categorias/novo">Cadastrar categoria</a></p>
+<p class="page-intro">Mantenha os serviços organizados por categoria.</p>
+<p class="page-actions"><a class="pure-button pure-button-primary" href="/categorias/novo">Cadastrar categoria</a></p>
 {{#if categorias.length}}
-    <table>
-        <thead><tr><th>Nome</th><th>Descrição</th><th>Ações</th></tr></thead>
-        <tbody>
-            {{#each categorias}}
-                <tr>
-                    <td>{{nome}}</td><td>{{descricao}}</td>
-                    <td><a href="/categorias/{{id}}/editar">Editar</a>
-                        <form action="/categorias/{{id}}/excluir" method="post"><button type="submit">Excluir</button></form>
-                    </td>
-                </tr>
-            {{/each}}
-        </tbody>
-    </table>
+    <div class="table-wrap">
+        <table class="pure-table pure-table-horizontal">
+            <thead><tr><th>Nome</th><th>Descrição</th><th>Ações</th></tr></thead>
+            <tbody>
+                {{#each categorias}}
+                    <tr>
+                        <td>{{nome}}</td><td>{{descricao}}</td>
+                        <td><a href="/categorias/{{id}}/editar">Editar</a>
+                            <form action="/categorias/{{id}}/excluir" method="post"><button type="submit">Excluir</button></form>
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
 {{else}}
-    <p>Nenhuma categoria cadastrada.</p>
+    <p class="empty-state">Nenhuma categoria cadastrada ainda.</p>
 {{/if}}
