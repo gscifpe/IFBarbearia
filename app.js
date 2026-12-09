@@ -126,9 +126,17 @@ app.post('/logout', (req, res, next) => {
 })
 
 function exigirLogin(req, res, next) {
-    if (!req.session.usuario) return res.redirect('/login')
+    if (!req.session.usuario) {
+        if (req.path.startsWith('/api/')) {
+            return res.status(401).json({ erro: 'É necessário fazer login.' })
+        }
+        return res.redirect('/login')
+    }
     if (!['administrador', 'cliente'].includes(req.session.usuario.perfil) ||
         (req.session.usuario.perfil === 'cliente' && !req.session.usuario.clienteId)) {
+        if (req.path.startsWith('/api/')) {
+            return res.status(403).json({ erro: 'Perfil sem permissão de acesso.' })
+        }
         return res.status(403).send('Perfil sem permissão de acesso.')
     }
     next()
@@ -137,6 +145,9 @@ function exigirLogin(req, res, next) {
 function exigirPerfil(...perfis) {
     return (req, res, next) => {
         if (!perfis.includes(req.session.usuario.perfil)) {
+            if (req.path.startsWith('/api/')) {
+                return res.status(403).json({ erro: 'Você não tem permissão para acessar esta página.' })
+            }
             return res.status(403).send('Você não tem permissão para acessar esta página.')
         }
         next()
@@ -147,7 +158,7 @@ const exigirAdministrador = exigirPerfil('administrador')
 
 app.use(exigirLogin)
 
-app.use(['/clientes', '/profissionais', '/categorias', '/servicos', '/pagamentos', '/avaliacoes'], exigirAdministrador)
+app.use(['/clientes', '/profissionais', '/categorias', '/servicos', '/pagamentos', '/avaliacoes', '/api/pagamentos'], exigirAdministrador)
 
 app.get('/', (req, res) => res.render('home', { title: 'Início' }))
 
@@ -487,6 +498,11 @@ app.post('/agendamentos/:id/excluir', exigirAdministrador, async (req, res) => {
     if (!agendamento) return res.sendStatus(404)
     await agendamento.destroy()
     res.redirect('/agendamentos')
+})
+
+app.get('/api/pagamentos', async (req, res) => {
+    const pagamentos = await Pagamento.findAll({ order: [['id', 'DESC']] })
+    res.json(pagamentos.map(pagamento => pagamento.get({ plain: true })))
 })
 
 app.get('/pagamentos', async (req, res) => {

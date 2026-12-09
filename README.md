@@ -21,6 +21,20 @@ projeto e as tabelas são sincronizadas na inicialização.
 
 Os formulários usam `POST` para criar, atualizar e excluir registros.
 
+## Aplicação React de pagamentos
+
+A listagem React é uma aplicação separada em `react-app/`. Inicie o servidor
+principal com `npm start` e, em outro terminal, execute:
+
+```sh
+npm install --prefix react-app
+npm run dev --prefix react-app
+```
+
+Abra `http://localhost:5173` para consultar os pagamentos. Entre como
+administrador pelo link da aplicação; a listagem consome `GET /api/pagamentos`,
+uma rota protegida que retorna todos os registros em JSON.
+
 ## Login
 
 As páginas internas ficam disponíveis somente após o login.
