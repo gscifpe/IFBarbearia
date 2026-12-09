@@ -1,7 +1,8 @@
 const path = require('path')
 const express = require('express')
 const { engine } = require('express-handlebars')
-const { Op } = require('sequelize')
+const { Op, DataTypes } = require('sequelize')
+const session = require('express-session')
 const {
     sequelize,
     Cliente,
@@ -10,7 +11,8 @@ const {
     Categoria,
     Agendamento,
     Pagamento,
-    Avaliacao
+    Avaliacao,
+    Usuario
 } = require('./models')
 
 const app = express()
@@ -25,6 +27,102 @@ app.set('view engine', 'handlebars')
 app.set('views', path.join(__dirname, 'views'))
 app.use(express.urlencoded({ extended: true }))
 app.use(express.json())
+app.use(session({
+    secret: 'ifbarbearia-aprendendo',
+    resave: false,
+    saveUninitialized: false
+}))
+
+app.use((req, res, next) => {
+    res.locals.usuario = req.session.usuario || null
+    next()
+})
+
+app.get('/login', (req, res) => {
+    if (req.session.usuario) return res.redirect('/')
+    res.render('login', {
+        title: 'Login',
+        layout: false,
+        erro: req.query.erro ? 'E-mail ou senha inválidos.' : null
+    })
+})
+
+app.get('/cadastro', (req, res) => {
+    if (req.session.usuario) return res.redirect('/')
+    res.render('cadastro', {
+        title: 'Cadastro',
+        layout: false,
+        erro: req.query.erro ? 'Não foi possível cadastrar. Confira os dados informados.' : null
+    })
+})
+
+app.post('/cadastro', async (req, res) => {
+    try {
+        const cliente = await Cliente.create({
+            nome: req.body.nome,
+            email: req.body.email,
+            telefone: req.body.telefone,
+            cpf: req.body.cpf || null
+        })
+        await Usuario.create({
+            nome: req.body.nome,
+            email: req.body.email,
+            senha: req.body.senha,
+            perfil: 'cliente',
+            clienteId: cliente.id
+        })
+        res.redirect('/login')
+    } catch (error) {
+        res.redirect('/cadastro?erro=1')
+    }
+})
+
+app.post('/login', async (req, res) => {
+    const usuario = await Usuario.findOne({
+        where: {
+            email: req.body.email,
+            senha: req.body.senha
+        }
+    })
+
+    if (!usuario) return res.redirect('/login?erro=1')
+
+    req.session.usuario = {
+        id: usuario.id,
+        nome: usuario.nome,
+        email: usuario.email,
+        perfil: usuario.perfil,
+        clienteId: usuario.clienteId
+    }
+    res.redirect(usuario.perfil === 'administrador' ? '/' : '/agendamentos')
+})
+
+app.post('/logout', (req, res) => {
+    req.session.destroy(() => res.redirect('/login'))
+})
+
+function exigirLogin(req, res, next) {
+    if (!req.session.usuario) return res.redirect('/login')
+    if (!['administrador', 'cliente'].includes(req.session.usuario.perfil)) {
+        return res.status(403).send('Perfil sem permissão de acesso.')
+    }
+    next()
+}
+
+function exigirPerfil(...perfis) {
+    return (req, res, next) => {
+        if (!perfis.includes(req.session.usuario.perfil)) {
+            return res.status(403).send('Você não tem permissão para acessar esta página.')
+        }
+        next()
+    }
+}
+
+const exigirAdministrador = exigirPerfil('administrador')
+
+app.use(exigirLogin)
+
+app.use(['/clientes', '/profissionais', '/categorias', '/servicos', '/pagamentos', '/avaliacoes'], exigirAdministrador)
 
 app.get('/', (req, res) => res.render('home', { title: 'Início' }))
 
@@ -262,17 +360,22 @@ app.post('/servicos/:id/excluir', async (req, res) => {
 })
 
 app.get('/agendamentos', async (req, res) => {
-    const agendamentos = await Agendamento.findAll({
+    const opcoes = {
         include: [Cliente, Profissional, Servico],
         order: [['dataHora', 'ASC']]
-    })
+    }
+    if (req.session.usuario.perfil === 'cliente') {
+        opcoes.where = { clienteId: req.session.usuario.clienteId }
+    }
+    const agendamentos = await Agendamento.findAll(opcoes)
     res.render('agendamentos/listagem', {
         agendamentos: agendamentos.map(agendamento => agendamento.get({ plain: true })),
-        title: 'Agendamentos'
+        title: 'Agendamentos',
+        administrador: req.session.usuario.perfil === 'administrador'
     })
 })
 
-app.get('/agendamentos/agenda', async (req, res) => {
+app.get('/agendamentos/agenda', exigirAdministrador, async (req, res) => {
     const inicio = new Date()
     inicio.setHours(0, 0, 0, 0)
     const fim = new Date(inicio)
@@ -289,25 +392,31 @@ app.get('/agendamentos/agenda', async (req, res) => {
 })
 
 app.get('/agendamentos/novo', async (req, res) => {
-    const [clientes, profissionais, servicos] = await Promise.all([
-        Cliente.findAll({ where: { ativo: true }, order: [['nome', 'ASC']] }),
+    const [profissionais, servicos] = await Promise.all([
         Profissional.findAll({ where: { ativo: true }, order: [['nome', 'ASC']] }),
         Servico.findAll({ where: { ativo: true }, order: [['nome', 'ASC']] })
     ])
+    const clientes = req.session.usuario.perfil === 'administrador'
+        ? await Cliente.findAll({ where: { ativo: true }, order: [['nome', 'ASC']] })
+        : []
     res.render('agendamentos/formulario', {
         agendamento: null,
         clientes: clientes.map(cliente => cliente.get({ plain: true })),
         profissionais: profissionais.map(profissional => profissional.get({ plain: true })),
         servicos: servicos.map(servico => servico.get({ plain: true })),
         formAction: '/agendamentos',
-        title: 'Agendamentos'
+        title: 'Agendamentos',
+        administrador: req.session.usuario.perfil === 'administrador'
     })
 })
 
 app.post('/agendamentos', async (req, res) => {
+    const clienteId = req.session.usuario.perfil === 'administrador'
+        ? req.body.clienteId
+        : req.session.usuario.clienteId
     await Agendamento.create({
         dataHora: req.body.dataHora,
-        clienteId: req.body.clienteId,
+        clienteId,
         profissionalId: req.body.profissionalId,
         servicoId: req.body.servicoId,
         status: req.body.status || 'agendado',
@@ -316,7 +425,7 @@ app.post('/agendamentos', async (req, res) => {
     res.redirect('/agendamentos')
 })
 
-app.get('/agendamentos/:id/editar', async (req, res) => {
+app.get('/agendamentos/:id/editar', exigirAdministrador, async (req, res) => {
     const agendamento = await Agendamento.findByPk(req.params.id)
     if (!agendamento) return res.sendStatus(404)
     const [clientes, profissionais, servicos] = await Promise.all([
@@ -334,7 +443,7 @@ app.get('/agendamentos/:id/editar', async (req, res) => {
     })
 })
 
-app.post('/agendamentos/:id', async (req, res) => {
+app.post('/agendamentos/:id', exigirAdministrador, async (req, res) => {
     const agendamento = await Agendamento.findByPk(req.params.id)
     if (!agendamento) return res.sendStatus(404)
     await agendamento.update({
@@ -348,7 +457,7 @@ app.post('/agendamentos/:id', async (req, res) => {
     res.redirect('/agendamentos')
 })
 
-app.post('/agendamentos/:id/excluir', async (req, res) => {
+app.post('/agendamentos/:id/excluir', exigirAdministrador, async (req, res) => {
     const agendamento = await Agendamento.findByPk(req.params.id)
     if (!agendamento) return res.sendStatus(404)
     await agendamento.destroy()
@@ -484,9 +593,36 @@ app.use((error, req, res, next) => {
 
 if (require.main === module) {
     sequelize.sync()
-        .then(() => app.listen(process.env.PORT || 3000, () => {
-            console.log(`Barbearia disponível em http://localhost:${process.env.PORT || 3000}`)
-        }))
+        .then(async () => {
+            const queryInterface = sequelize.getQueryInterface()
+            const colunasUsuario = await queryInterface.describeTable('usuarios')
+            if (!colunasUsuario.perfil) {
+                await queryInterface.addColumn('usuarios', 'perfil', {
+                    type: DataTypes.STRING(20),
+                    allowNull: false,
+                    defaultValue: 'cliente'
+                })
+            }
+            if (!colunasUsuario.cliente_id) {
+                await queryInterface.addColumn('usuarios', 'cliente_id', {
+                    type: DataTypes.INTEGER,
+                    allowNull: true
+                })
+            }
+            const [admin] = await Usuario.findOrCreate({
+                where: { email: 'admin@barbearia.com' },
+                defaults: {
+                    nome: 'Administrador',
+                    email: 'admin@barbearia.com',
+                    senha: '123456',
+                    perfil: 'administrador'
+                }
+            })
+            await admin.update({ perfil: 'administrador', clienteId: null })
+            app.listen(process.env.PORT || 3000, () => {
+                console.log(`Barbearia disponível em http://localhost:${process.env.PORT || 3000}`)
+            })
+        })
         .catch(error => {
             console.error('Não foi possível iniciar a aplicação:', error)
             process.exitCode = 1

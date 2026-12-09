@@ -2,16 +2,18 @@
 <p class="page-intro">Escolha o horário, o cliente, o profissional e o serviço.</p>
 <form class="pure-form pure-form-stacked form-panel" action="{{formAction}}" method="post">
     <p class="form-field"><label>Data e hora: <input type="datetime-local" name="dataHora" value="{{dateTimeLocal agendamento.dataHora}}" required></label></p>
-    <p class="form-field">
-        <label>Cliente:
-            <select name="clienteId" required>
-                <option value="">Selecione</option>
-                {{#each clientes}}
-                    <option value="{{id}}" {{#if (eq id ../agendamento.clienteId)}}selected{{/if}}>{{nome}}</option>
-                {{/each}}
-            </select>
-        </label>
-    </p>
+    {{#if administrador}}
+        <p class="form-field">
+            <label>Cliente:
+                <select name="clienteId" required>
+                    <option value="">Selecione</option>
+                    {{#each clientes}}
+                        <option value="{{id}}" {{#if (eq id ../agendamento.clienteId)}}selected{{/if}}>{{nome}}</option>
+                    {{/each}}
+                </select>
+            </label>
+        </p>
+    {{/if}}
     <p class="form-field">
         <label>Profissional:
             <select name="profissionalId" required>
@@ -32,17 +34,19 @@
             </select>
         </label>
     </p>
-    <p class="form-field">
-        <label>Status:
-            <select name="status">
-                <option value="agendado" {{#if (eq agendamento.status "agendado")}}selected{{/if}}>Agendado</option>
-                <option value="confirmado" {{#if (eq agendamento.status "confirmado")}}selected{{/if}}>Confirmado</option>
-                <option value="concluido" {{#if (eq agendamento.status "concluido")}}selected{{/if}}>Concluído</option>
-                <option value="cancelado" {{#if (eq agendamento.status "cancelado")}}selected{{/if}}>Cancelado</option>
-                <option value="faltou" {{#if (eq agendamento.status "faltou")}}selected{{/if}}>Faltou</option>
-            </select>
-        </label>
-    </p>
+    {{#if administrador}}
+        <p class="form-field">
+            <label>Status:
+                <select name="status">
+                    <option value="agendado" {{#if (eq agendamento.status "agendado")}}selected{{/if}}>Agendado</option>
+                    <option value="confirmado" {{#if (eq agendamento.status "confirmado")}}selected{{/if}}>Confirmado</option>
+                    <option value="concluido" {{#if (eq agendamento.status "concluido")}}selected{{/if}}>Concluído</option>
+                    <option value="cancelado" {{#if (eq agendamento.status "cancelado")}}selected{{/if}}>Cancelado</option>
+                    <option value="faltou" {{#if (eq agendamento.status "faltou")}}selected{{/if}}>Faltou</option>
+                </select>
+            </label>
+        </p>
+    {{/if}}
     <p class="form-field"><label>Observações: <textarea name="observacoes">{{agendamento.observacoes}}</textarea></label></p>
     <p class="form-actions"><button class="pure-button pure-button-primary" type="submit">Salvar</button> <a href="/agendamentos">Cancelar</a></p>
 </form>

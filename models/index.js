@@ -7,6 +7,10 @@ const Categoria = require('./Categoria')
 const Agendamento = require('./Agendamento')
 const Pagamento = require('./Pagamento')
 const Avaliacao = require('./Avaliacao')
+const Usuario = require('./Usuario')
+
+Cliente.hasOne(Usuario, { foreignKey: { name: 'clienteId', allowNull: true } })
+Usuario.belongsTo(Cliente, { foreignKey: { name: 'clienteId', allowNull: true } })
 
 Categoria.hasMany(Servico, { foreignKey: { name: 'categoriaId', allowNull: false } })
 Servico.belongsTo(Categoria, { foreignKey: { name: 'categoriaId', allowNull: false } })
@@ -34,5 +38,6 @@ module.exports = {
     Categoria,
     Agendamento,
     Pagamento,
-    Avaliacao
+    Avaliacao,
+    Usuario
 }

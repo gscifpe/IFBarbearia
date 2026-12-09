@@ -258,6 +258,47 @@
             font-weight: 400;
         }
 
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+            color: #dfe8e1;
+            font-size: .88rem;
+        }
+
+        .logout-form { display: inline; }
+
+        .logout-button {
+            border: 1px solid rgb(255 255 255 / 25%);
+            border-radius: 4px;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            padding: 5px 10px;
+        }
+
+        .login-shell {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+
+        .login-panel {
+            width: min(420px, 100%);
+            padding: 30px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            box-shadow: 0 8px 24px rgb(36 53 46 / 8%);
+        }
+
+        .login-panel h2 { margin-bottom: 18px; }
+        .login-panel input { width: 100%; margin: 6px 0 16px; }
+        .login-panel button { width: 100%; }
+        .login-error { color: #9a5147; }
+
         @media (max-width: 600px) {
             .header-inner { padding: 16px 16px 10px; }
             .content-shell { padding: 30px 16px 48px; }
@@ -274,15 +315,28 @@
             <nav class="pure-menu pure-menu-horizontal site-nav" aria-label="Navegação principal">
                 <ul class="pure-menu-list">
                     <li class="pure-menu-item"><a class="pure-menu-link" href="/">Início</a></li>
-                    <li class="pure-menu-item"><a class="pure-menu-link" href="/clientes">Clientes</a></li>
-                    <li class="pure-menu-item"><a class="pure-menu-link" href="/profissionais">Profissionais</a></li>
-                    <li class="pure-menu-item"><a class="pure-menu-link" href="/servicos">Serviços</a></li>
-                    <li class="pure-menu-item"><a class="pure-menu-link" href="/categorias">Categorias</a></li>
-                    <li class="pure-menu-item"><a class="pure-menu-link" href="/agendamentos">Agendamentos</a></li>
-                    <li class="pure-menu-item"><a class="pure-menu-link" href="/pagamentos">Pagamentos</a></li>
-                    <li class="pure-menu-item"><a class="pure-menu-link" href="/avaliacoes">Avaliações</a></li>
+                    {{#if (eq usuario.perfil "administrador")}}
+                        <li class="pure-menu-item"><a class="pure-menu-link" href="/clientes">Clientes</a></li>
+                        <li class="pure-menu-item"><a class="pure-menu-link" href="/profissionais">Profissionais</a></li>
+                        <li class="pure-menu-item"><a class="pure-menu-link" href="/servicos">Serviços</a></li>
+                        <li class="pure-menu-item"><a class="pure-menu-link" href="/categorias">Categorias</a></li>
+                        <li class="pure-menu-item"><a class="pure-menu-link" href="/agendamentos">Agendamentos</a></li>
+                        <li class="pure-menu-item"><a class="pure-menu-link" href="/pagamentos">Pagamentos</a></li>
+                        <li class="pure-menu-item"><a class="pure-menu-link" href="/avaliacoes">Avaliações</a></li>
+                    {{else}}
+                        <li class="pure-menu-item"><a class="pure-menu-link" href="/agendamentos">Meus agendamentos</a></li>
+                        <li class="pure-menu-item"><a class="pure-menu-link" href="/agendamentos/novo">Novo agendamento</a></li>
+                    {{/if}}
                 </ul>
             </nav>
+            {{#if usuario}}
+            <div class="user-menu">
+                <span>Olá, {{usuario.nome}}</span>
+                <form class="logout-form" action="/logout" method="POST">
+                    <button class="logout-button" type="submit">Sair</button>
+                </form>
+            </div>
+            {{/if}}
         </div>
     </header>
     <main class="content-shell">

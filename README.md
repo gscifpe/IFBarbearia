@@ -21,3 +21,18 @@ projeto e as tabelas são sincronizadas na inicialização.
 
 Os formulários usam `POST` para criar, atualizar e excluir registros.
 
+## Login
+
+As páginas internas ficam disponíveis somente após o login.
+
+- E-mail: `admin@barbearia.com`
+- Senha: `123456`
+
+Na primeira execução, o usuário padrão é criado automaticamente no banco.
+
+Há dois perfis:
+
+- Administrador: acessa todas as áreas de gerenciamento.
+- Cliente: pode criar uma conta em `/cadastro`, fazer novos agendamentos e
+  visualizar somente seus próprios agendamentos.
+
