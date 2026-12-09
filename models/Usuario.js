@@ -19,7 +19,7 @@ module.exports = sequelize.define('Usuario', {
         validate: { isEmail: true }
     },
     senha: {
-        type: DataTypes.STRING(100),
+        type: DataTypes.STRING(255),
         allowNull: false,
         validate: { notEmpty: true }
     },

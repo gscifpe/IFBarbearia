@@ -36,3 +36,11 @@ Há dois perfis:
 - Cliente: pode criar uma conta em `/cadastro`, fazer novos agendamentos e
   visualizar somente seus próprios agendamentos.
 
+As senhas são armazenadas com hash. Contas criadas antes dessa proteção têm a
+senha convertida automaticamente no próximo login. As rotas administrativas
+também são bloqueadas no servidor para clientes, mesmo que tentem abri-las
+diretamente.
+
+Em produção, defina a variável de ambiente `SESSION_SECRET` com um valor
+aleatório e mantenha `NODE_ENV=production` para habilitar cookies seguros.
+

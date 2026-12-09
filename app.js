@@ -3,6 +3,7 @@ const express = require('express')
 const { engine } = require('express-handlebars')
 const { Op, DataTypes } = require('sequelize')
 const session = require('express-session')
+const { hashPassword, isHashedPassword, verifyPassword } = require('./auth')
 const {
     sequelize,
     Cliente,
@@ -14,6 +15,10 @@ const {
     Avaliacao,
     Usuario
 } = require('./models')
+
+const sessionSecret = process.env.SESSION_SECRET ||
+    (process.env.NODE_ENV === 'production' ? null : 'ifbarbearia-aprendendo')
+if (!sessionSecret) throw new Error('Defina SESSION_SECRET antes de iniciar em produção.')
 
 const app = express()
 
@@ -28,9 +33,14 @@ app.set('views', path.join(__dirname, 'views'))
 app.use(express.urlencoded({ extended: true }))
 app.use(express.json())
 app.use(session({
-    secret: 'ifbarbearia-aprendendo',
+    secret: sessionSecret,
     resave: false,
-    saveUninitialized: false
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production'
+    }
 }))
 
 app.use((req, res, next) => {
@@ -58,18 +68,21 @@ app.get('/cadastro', (req, res) => {
 
 app.post('/cadastro', async (req, res) => {
     try {
-        const cliente = await Cliente.create({
-            nome: req.body.nome,
-            email: req.body.email,
-            telefone: req.body.telefone,
-            cpf: req.body.cpf || null
-        })
-        await Usuario.create({
-            nome: req.body.nome,
-            email: req.body.email,
-            senha: req.body.senha,
-            perfil: 'cliente',
-            clienteId: cliente.id
+        const senha = await hashPassword(req.body.senha)
+        await sequelize.transaction(async transaction => {
+            const cliente = await Cliente.create({
+                nome: req.body.nome,
+                email: req.body.email,
+                telefone: req.body.telefone,
+                cpf: req.body.cpf || null
+            }, { transaction })
+            await Usuario.create({
+                nome: req.body.nome,
+                email: req.body.email,
+                senha,
+                perfil: 'cliente',
+                clienteId: cliente.id
+            }, { transaction })
         })
         res.redirect('/login')
     } catch (error) {
@@ -78,15 +91,22 @@ app.post('/cadastro', async (req, res) => {
 })
 
 app.post('/login', async (req, res) => {
-    const usuario = await Usuario.findOne({
-        where: {
-            email: req.body.email,
-            senha: req.body.senha
-        }
+    const usuario = await Usuario.findOne({ where: { email: req.body.email } })
+
+    if (!usuario || !await verifyPassword(req.body.senha, usuario.senha)) {
+        return res.redirect('/login?erro=1')
+    }
+    if (!['administrador', 'cliente'].includes(usuario.perfil) ||
+        (usuario.perfil === 'cliente' && !usuario.clienteId)) {
+        return res.redirect('/login?erro=1')
+    }
+    if (!isHashedPassword(usuario.senha)) {
+        await usuario.update({ senha: await hashPassword(req.body.senha) })
+    }
+
+    await new Promise((resolve, reject) => {
+        req.session.regenerate(error => error ? reject(error) : resolve())
     })
-
-    if (!usuario) return res.redirect('/login?erro=1')
-
     req.session.usuario = {
         id: usuario.id,
         nome: usuario.nome,
@@ -97,13 +117,17 @@ app.post('/login', async (req, res) => {
     res.redirect(usuario.perfil === 'administrador' ? '/' : '/agendamentos')
 })
 
-app.post('/logout', (req, res) => {
-    req.session.destroy(() => res.redirect('/login'))
+app.post('/logout', (req, res, next) => {
+    req.session.destroy(error => {
+        if (error) return next(error)
+        res.redirect('/login')
+    })
 })
 
 function exigirLogin(req, res, next) {
     if (!req.session.usuario) return res.redirect('/login')
-    if (!['administrador', 'cliente'].includes(req.session.usuario.perfil)) {
+    if (!['administrador', 'cliente'].includes(req.session.usuario.perfil) ||
+        (req.session.usuario.perfil === 'cliente' && !req.session.usuario.clienteId)) {
         return res.status(403).send('Perfil sem permissão de acesso.')
     }
     next()
@@ -614,7 +638,7 @@ if (require.main === module) {
                 defaults: {
                     nome: 'Administrador',
                     email: 'admin@barbearia.com',
-                    senha: '123456',
+                    senha: await hashPassword('123456'),
                     perfil: 'administrador'
                 }
             })
