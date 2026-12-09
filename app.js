@@ -1,3 +1,4 @@
+require('dotenv').config()
 const path = require('path')
 const express = require('express')
 const { engine } = require('express-handlebars')
@@ -652,5 +653,12 @@ if (require.main === module) {
             process.exitCode = 1
         })
 }
+
+sequelize.sync()
+  .then(() => {
+    console.log('Tabelas criadas/sincronizadas no Supabase!')
+    app.listen(3000, () => console.log('Servidor rodando na porta 3000'))
+  })
+  .catch(err => console.error('Erro ao conectar:', err))
 
 module.exports = app
